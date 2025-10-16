@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Site Visit Report</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  
+
+  <form id="multiStepForm" enctype="multipart/form-data">
+    <div style="margin: 0 auto; text-align: center">
+          <img
+            src="uploads/images/loosavvy.png"
+            alt="Savvy inspections logo"
+            style="width: 250px; height: auto"
+          />
+        </div>
+        <h5 style="text-align: center">www.savvyinspections.com</h5>
+        <h2>Phase I Site Visit Report</h2>
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </div>
+    <!-- Step 1 -->
+    <div class="step active" id="step1">
+      <div class="step-title"><h3>Step 1: Inspection Report & Interview</h3></div>
+
+        <label>Property Address *</label>
+        <input type="text" name="property_address" required>
+
+        <label>Simple visual description of site and buildings on property *</label>
+        <textarea name="site_description" rows="3" required></textarea>
+
+        <label>Inspection Date *</label>
+        <input type="date" name="inspection_date" required>
+
+        <label>Weather: Example - Sunny, 75°F *</label>
+        <input type="text" name="weather" required>
+
+        <label>Inspector Name *</label>
+        <input type="text" name="inspector_name" required>
+
+        <label>Front Image of Subject Property *</label>
+        <input type="file" name="front_image" id="front_image" accept=".jpg,.jpeg,.png" required>
+        <small class="fileError" style="color:red;display:none;"></small>
+        
+        
+
+        <label>Additional Exterior Image of Subject Property *</label>
+        <input type="file" name="exterior_image" id="exterior_image" accept=".jpg,.jpeg,.png" required>
+        <small class="fileError" style="color:red;display:none;"></small>
+
+        <label>Two Interior Images *</label>
+        <input type="file" name="interior_image_1" id="interior_image_1" accept=".jpg,.jpeg,.png" required>
+        <input type="file" name="interior_image_2" id="interior_image_2" accept=".jpg,.jpeg,.png" required>
+        <small class="fileError" style="color:red;display:none;"></small>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step" id="step2">
+      <div class="step-title"><h3>Step 2 — Site Interview (Site Representative)</h3></div>
+      <p>Site inspector shall interview the property owner, tenant, or a worker associated with the property. If these individuals are not readily available, the site inspector shall, as a last resort, interview agents or representatives associated with the property.</p>
+
+      <label>1. Site Representative Name & Position *</label>
+      <input type="text" name="rep_name_position" required>
+
+      <label>2. How long has Representative been associated with subject property? *</label>
+      <input type="text" name="rep_association_duration" required>
+
+      <label>3. Current usage of the property and name of the business *</label>
+      <input type="text" name="current_usage_business" required>
+
+      <label>4. Does the site representative know the past usage of the property and name of business? *</label>
+      <textarea name="knows_past_usage" rows="2" required></textarea>
+
+      <label>5. Is Site Representative aware of any environmental concerns in connection with the property? If yes, please explain: *</label>
+      <textarea name="env_concerns_site" rows="3" required></textarea>
+
+      <label>6. Is Site Representative aware of any environmental concerns from neighboring properties that may pose risk? If yes, explain: *</label>
+      <textarea name="env_concerns_neighbor" rows="3" required></textarea>
+
+      <label>7. Prior knowledge that the property was a gas station, dry cleaner, or industrial building in the past? If yes, explain: *</label>
+      <textarea name="prior_knowledge" rows="2" required></textarea>
+
+      <label>8. Is the representative aware of any pending, threatened, or past litigation/violations relevant to hazardous substances or petroleum products? If yes, explain: *</label>
+      <textarea name="litigation_awareness" rows="3" required></textarea>
+
+      <small class="stepError" id="step2Error"></small>
+    </div>
+
+    <!-- Step 3 -->
+  <div class="step" id="step3">
+       <div class="step-title"><h3>Step 3 — Observations & Potential Concerns</h3></div>
+
+          <!-- 1. Above Ground Petroleum Storage Tanks -->
+           
+        <div class="question-block">
+            <div class="question-header">
+                <label class="question-number"><strong>1. Above Ground Petroleum Storage Tanks</strong></label>
+            </div>
+            <div class="question-inline">
+                <span class="question-text">
+                    Did you observe any fuel tanks, propane tanks, compressed air and gas tanks/cylinders,
+                    or other above-ground storage tanks?
+                </span>
+            
+                <div class="radio-row">
+                    <label><input type="radio" name="above_ground_observed" value="Yes" required> Yes</label>
+                    <label><input type="radio" name="above_ground_observed" value="No"> No</label>
+                    <label><input type="radio" name="above_ground_observed" value="N/A"> N/A</label>
+                </div>
+            </div>
+
+            <div class="question-body">
+                <label>Comments:</label>
+                <textarea name="above_ground_comments" rows="2" required placeholder="Enter any observations..."></textarea>
+
+                <label>Above Ground Tank Images (up to 4):</label>
+                <input type="file" name="above_ground_images[]" accept=".jpg,.jpeg,.png" multiple>
+                <small class="fileError"></small>
+
+              
+                
+            </div>
+        </div>
+
+          <!-- 2. Underground Petroleum Storage Tanks -->
+
+      <div class="checkbox-block">
+            <div class="question-header">
+                <label class="question-number"><strong>2. Underground Petroleum Storage Tanks</strong></label>
+            </div>
+
+            <div class="checkbox-inline">
+                <span class="checkbox-text">Did you observe any of the following:</span>
+
+                <div class="checkbox-row" id="undergroundGroup">
+                    <label>
+                        Unknown piping protruding from the ground?
+                        <input type="checkbox" name="underground_flags[]" value="Unknown piping" required>
+                    </label>
+                    <label>
+                        Evidence of underground tanks?
+                        <input type="checkbox" name="underground_flags[]" value="Evidence of underground tanks">
+                    </label>
+                    <label>
+                        Fuel dispensers?
+                        <input type="checkbox" name="underground_flags[]" value="Fuel dispensers">
+                    </label>
+                    <label>
+                        Lid covers indicating a possible underground storage tank?
+                        <input type="checkbox" name="underground_flags[]" value="Lid covers">
+                    </label>
+                    <label>
+                        No
+                        <input type="checkbox" name="underground_flags[]" value="No">
+                    </label>
+                </div>
+            </div>
+                <div class="question-body">
+                    <label>Comments:</label>
+                    <textarea name="underground_comments" rows="2" required placeholder="Enter any observations..."></textarea>
+
+                    <label>Underground Tanks Images (up to 4):</label>
+                    <input type="file" name="underground_images[]" accept=".jpg,.jpeg,.png" multiple>
+                    <small class="fileError"></small>
+                </div>
+      </div>
+        
+
+          <!-- 3. Petroleum Products -->
+      <div class="checkbox-block">
+            <div class="question-header">
+                <label class="question-number"><strong>3. Petroleum Products *</strong></label>
+            </div>
+
+            <div class="checkbox-inline">
+                <span class="checkbox-text">Aside from petroleum products that you already identified above, did you observe any other petroleum products in containers?</span>
+
+                <div style="margin-top: -30px;margin-right: -80px;" class="checkbox-row" id="undergroundGroup">
+                    <label>
+                      NO
+                        <input type="checkbox" name="petroleum_products[]" value="No" required>
+                    </label>
+                        <label>
+                            YES
+                        <input type="checkbox" name="petroleum_products[]" value="Yes">
+                    </label>
+                    <label>
+                        N/A
+                        <input type="checkbox" name="petroleum_products[]" value="N/A">
+                    </label>
+                    
+                </div>
+                <div class="question-body">
+                    <label>Comments:</label>
+                    <textarea name="petroleum_comments" rows="2" required placeholder="Enter here types of petroleum products and general list of sizes of their containers and locations."></textarea>
+
+                    <label>Petroleum Products Images (up to 4):</label>
+                    <input type="file" name="petroleum_products_images[]" accept=".jpg,.jpeg,.png" multiple>
+                    <small class="fileError"></small>
+                </div>
+            </div>
+      </div>      
+
+          
+
+          <!-- 4. Hazardous Substances -->
+          <div class="checkbox-block">
+            <div class="question-header">
+                <label class="question-number"><strong>4. Hazardous Substances</strong></label>
+            </div>
+
+            <div class="checkbox-inline">
+                <span class="checkbox-text">Aside from substances that you already identified above, did you observe any other hazardous substances?</span>
+
+                <div style="margin-top: -30px;margin-right: -80px;" class="checkbox-row" id="hazardous_observed_Group">
+                    <label>
+                      NO
+                        <input type="checkbox" name="hazardous_observed[]" value="No" required>
+                    </label>
+                        <label>
+                            YES
+                        <input type="checkbox" name="hazardous_observed[]" value="Yes">
+                    </label>
+                    <label>
+                        N/A
+                        <input type="checkbox" name="hazardous_observed[]" value="N/A">
+                    </label>
+                    
+                </div>
+                <div class="question-body">
+                    <label>Comments:</label>
+                    <textarea name="hazardous_comments" rows="2" required placeholder="Enter here types of hazardous substances and general description of them and locations."></textarea>
+
+                    <label>Hazardous Substances Images (up to 4):</label>
+                    <input type="file" name="hazardous_images[]" accept=".jpg,.jpeg,.png" multiple>
+                    <small class="fileError"></small>
+                </div>
+            
+            </div>
+          </div>
+
+          <!-- 5. Unusual Odors -->
+          <div class="checkbox-block">
+            <div class="question-header">
+                <label class="question-number"><strong>5. Unusual Odors</strong></label>
+            </div>
+
+            <div class="checkbox-inline">
+                <span class="checkbox-text">Did you smell any unusual odors?</span>
+
+                <div style="margin-top: -30px;margin-right: -80px;" class="checkbox-row" id="odors_observed_Group">
+                    <label>
+                      NO
+                        <input type="checkbox" name="odors_observed[]" value="No" required>
+                    </label>
+                        <label>
+                            YES
+                        <input type="checkbox" name="odors_observed[]" value="Yes">
+                    </label>
+                    <label>
+                        N/A
+                        <input type="checkbox" name="odors_observed[]" value="N/A">
+                    </label>
+                    
+                </div>
+                <div class="question-body">
+                    <label>Comments:</label>
+                    <textarea name="odors_comments" rows="2" required placeholder="Enter here types of unusual odors and general description of them and locations."></textarea>
+
+                    <label>Underground Tanks Images (up to 4):</label>
+                    <input type="file" name="odors_images[]" accept=".jpg,.jpeg,.png" multiple>
+                    <small class="fileError"></small>
+                </div>
+            
+            </div>
+          </div>
+
+          
+
+          <!-- 6. Pools of Man-Made Liquid -->
+          <div class="checkbox-block">
+            <div class="question-header">
+                <label class="question-number"><strong>6. Pools of Man-Made Liquid</strong></label>
+            </div>
+            <div class="checkbox-inline">
+                <span class="checkbox-text">Did you observe any pools of liquid?</span>
+
+                <div style="margin-top: -30px;margin-right: -80px;" class="checkbox-row" id="pools_observed_Group">
+                    <label>
+                      NO
+                        <input type="checkbox" name="pools_observed[]" value="No" required>
+                    </label>
+                        <label>
+                            YES
+                        <input type="checkbox" name="pools_observed[]" value="Yes">
+                    </label>
+                    <label>
+                        N/A
+                        <input type="checkbox" name="pools_observed[]" value="N/A">
+                    </label>
+                    
+                </div>
+                <div class="question-body">
+                    <label>Comments:</label>
+                    <textarea name="pools_comments" rows="2" required placeholder="Enter here types of unusual pools of liquid and general description of them and locations."></textarea>
+
+                    <label>Pools of liquid Images (up to 4):</label>
+                    <input type="file" name="pools_images[]" accept=".jpg,.jpeg,.png" multiple>
+                    <small class="fileError"></small>
+                </div>
+            </div>
+          </div>
+
+          
+
+          <!-- 7. Transformers / Hydraulic Equipment -->
+          <div class="checkbox-block">
+            <div class="question-header">
+                <label class="question-number"><strong>7. Transformers / Hydraulic Equipment / PCBs</strong></label>
+            </div>
+
+            <div class="checkbox-inline">
+                <span style="margin-top: 20px;" class="checkbox-text">Did you observe any of the following:</span>
+
+                <div style="margin-top: 0px;margin-right: -80px;" class="checkbox-row" id="hydraulic_flags_Group">
+                    <label>
+                      Transformers
+                        <input type="checkbox" name="hydraulic_flags[]" value="Transformers">
+                    </label>
+                        <label>
+                            Elevators
+                        <input type="checkbox" name="hydraulic_flags[]" value="Elevators">
+                    </label>
+                    <label>
+                        Automobile lifts
+                        <input type="checkbox" name="hydraulic_flags[]" value="Auto lifts"> 
+                    </label>
+                    <label>
+                      Other
+                        <input type="checkbox" name="hydraulic_flags[]" value="Other hydraulic"> 
+                    </label>
+                </div>                
+            </div>
+                <div class="question-body">
+                    <label>Comments:</label>
+                    <textarea name="hydraulic_comments" rows="2" required placeholder="Enter here types of unusual pools of liquid and general description of them and locations."></textarea>
+
+                    <label>Hydraulic Images (up to 4):</label>
+                    <input type="file" name="hydraulic_images[]" accept=".jpg,.jpeg,.png" multiple>
+                    <small class="fileError"></small>
+                </div>
+            
+        </div>
+
+
+          
+
+          <!-- 8. Pits, Ponds or Lagoons -->
+        <div class="checkbox-block">
+            <div class="question-header">
+                <label class="question-number"><strong>8. Pits, Ponds or Lagoons *</strong></label>
+            </div>
+            <div class="checkbox-inline">
+                <span style="margin-top: 20px;" class="checkbox-text">Did you observe any pits, ponds or lagoons?</span>
+
+                <div style="margin-top: 0px;margin-right: -80px;" class="checkbox-row" id="pits_observed_Group">
+                    <label>
+                      NO
+                        <input type="checkbox" name="pits_observed[]" value="NO">
+                    </label>
+                        <label>
+                            YES
+                        <input type="checkbox" name="pits_observed[]" value="YES">
+                    </label>
+                    <label>
+                        N/A
+                        <input type="checkbox" name="pits_observed[]" value="N/A">
+                    </label>
+                    
+                </div>                
+            </div>
+
+            <div class="question-body">
+                    <label>Comments:</label>
+                    <textarea name="pits_comments" rows="2" required placeholder="Enter here types of unusual Pits, Ponds or Lagoons and general description of them and locations."></textarea>
+
+                    <label>Pits, Ponds or Lagoons Images (up to 4):</label>
+                    <input type="file" name="pits_images[]" accept=".jpg,.jpeg,.png" multiple>
+                    <small class="fileError"></small>
+                </div>
+            
+        </div>
+
+          <!-- 9. Significant Stains -->
+          <div class="checkbox-block">
+            <div class="question-header">
+                <label class="question-number"><strong>9. Significant Stains of Soil or Pavement *</strong></label>
+            </div>
+            <div class="checkbox-inline">
+                <span style="margin-top: 20px;" class="checkbox-text">Did you observe significant stains of soil or pavement?</span>
+
+                <div style="margin-top: 0px;margin-right: -80px;" class="checkbox-row" id="stains_observed_Group">
+                    <label>
+                      NO
+                        <input type="checkbox" name="stains_observed[]" value="NO">
+                    </label>
+                        <label>
+                            YES
+                        <input type="checkbox" name="stains_observed[]" value="YES">
+                    </label>
+                    <label>
+                        N/A
+                        <input type="checkbox" name="stains_observed[]" value="N/A">
+                    </label>
+                    <label>
+                        Limited Visibility
+                        <input type="checkbox" name="stains_observed[]" value="Limited Visibility">
+                    </label>
+                    
+                </div>                
+            </div>
+
+            <div class="question-body">
+                    <label>Comments:</label>
+                    <textarea name="stains_comments" rows="2" required placeholder="Enter here types of unusual Stains and general description of them and locations."></textarea>
+
+                    <label>Stains Images (up to 4):</label>
+                    <input type="file" name="stains_images[]" accept=".jpg,.jpeg,.png" multiple>
+                    <small class="fileError"></small>
+                </div>
+            
+        </div>
+
+
+          
+          <!-- 10. Stressed Vegetation -->
+          <div class="checkbox-block">
+            <div class="question-header">
+                <label class="question-number"><strong>10. Stressed Vegetation Related to Contamination *</strong></label>
+            </div> 
+
+            <div class="checkbox-inline">
+                <span style="margin-top: 20px;" class="checkbox-text">Did you observe dead or discolored vegetation related to contamination?</span>
+
+                <div style="margin-top: 0px;margin-right: -80px;" class="checkbox-row" id="vegetation_observed_Group">
+                    <label>
+                      NO
+                        <input type="checkbox" name="vegetation_observed[]" value="NO">
+                    </label>
+                        <label>
+                            YES
+                        <input type="checkbox" name="vegetation_observed[]" value="YES">
+                    </label>
+                    <label>
+                        N/A
+                        <input type="checkbox" name="vegetation_observed[]" value="N/A">
+                    </label>
+                    
+                    
+                </div>                
+            </div>
+            <div class="question-body">
+                    <label>Comments:</label>
+                    <textarea name="vegetation_comments" rows="2" required placeholder="Enter here types of unusual Vegetation and general description of them and locations."></textarea>
+
+                    <label>Vegetation Images (up to 4):</label>
+                    <input type="file" name="vegetation_images[]" accept=".jpg,.jpeg,.png" multiple>
+                    <small class="fileError"></small>
+            </div>
+            
+        </div>
+
+          
+
+          <!-- 11. Solid Waste or Trash Debris -->
+          <div class="checkbox-block">
+              <div class="question-header">
+                  <label class="question-number"><strong>11. Solid Waste or Trash Debris *</strong></label>
+              </div> 
+
+            <div class="checkbox-inline">
+                  <span style="margin-top: 20px;" class="checkbox-text">Did you observe large open trash piles, mounds or depressions suggesting trash disposal or other solid waste concerns?</span>
+
+                  <div style="margin-top: 0px;margin-right: -80px;" class="checkbox-row" id="waste_observed_Group">
+                      <label>
+                        NO
+                          <input type="checkbox" name="waste_observed[]" value="NO">
+                      </label>
+                          <label>
+                              YES
+                          <input type="checkbox" name="waste_observed[]" value="YES">
+                      </label>
+                      <label>
+                          N/A
+                          <input type="checkbox" name="waste_observed[]" value="N/A">
+                      </label>
+                      
+                      
+                  </div>                
+            </div> 
+
+            <div class="question-body">
+                    <label>Comments:</label>
+                    <textarea name="waste_comments" rows="2" required placeholder="Enter here types of unusual Solid Waste and general description of them and locations."></textarea>
+
+                    <label>Waste Images (up to 4):</label>
+                    <input type="file" name="waste_images[]" accept=".jpg,.jpeg,.png" multiple>
+                    <small class="fileError"></small>
+            </div>
+            
+        </div> 
+
+          
+
+          <!-- 12. Wastewater -->
+          <div class="checkbox-block">
+              <div class="question-header">
+                  <label class="question-number"><strong>12. Wastewater *</strong></label>
+              </div>
+
+              <div class="checkbox-inline">
+                  <span style="margin-top: 20px;" class="checkbox-text">Did you observe or were you provided any information from the site contact indicating any of the following:</span>
+
+                  <div style="margin-top: 0px;margin-right: -80px;" class="checkbox-row" id="wastewater_flags_Group">
+                      <label>
+                        Exterior drains, ditches or underground injection systems?
+                          <input type="checkbox" name="wastewater_flags[]" value="Exterior drains">
+                      </label>
+                          <label>
+                              Oil-water separators and/or manhole covers near vehicle wash/repair areas that may indicate the presence of an oil-water separator?
+                          <input type="checkbox" name="wastewater_flags[]" value="Oil-water separators">
+                      </label>
+                      <label>
+                          No
+                          <input type="checkbox" name="wastewater_flags[]" value="NO">
+                      </label>
+                      
+                      
+                  </div>                
+            </div> 
+
+            <div class="question-body">
+                    <label>Comments:</label>
+                    <textarea name="wastewater_comments" rows="2" required placeholder="Enter here types of unusual Wastewater and general description of them and locations."></textarea>
+
+                    <label>Wastewater Images (up to 4):</label>
+                    <input type="file" name="wastewater_images[]" accept=".jpg,.jpeg,.png" multiple>
+                    <small class="fileError"></small>
+            </div>
+            
+        </div>
+
+
+
+          <!-- 13. Sewage Systems -->
+          <div class="checkbox-block">
+              <div class="question-header">
+                  <label class="question-number"><strong>13. Sewage Systems *</strong></label>
+              </div>
+
+              <div class="checkbox-inline">
+                  <span style="margin-top: 20px;" class="checkbox-text">City Sewer or Septic?	</span>
+
+                  <div style="margin-top: 0px;margin-right: -80px;" class="checkbox-row" id="sewage_type_Group">
+                      <label>
+                        City Sewer
+                          <input type="checkbox" name="sewage_type[]" value="City Sewer">
+                      </label>
+                          <label>
+                              Septic
+                          <input type="checkbox" name="sewage_type[]" value="Septic">
+                      </label>
+                      <label>
+                          City Sewer & Septic
+                          <input type="checkbox" name="sewage_type[]" value="City Sewer & Septic">
+                      </label>
+                      <label>
+                        None On Site
+                          <input type="checkbox" name="sewage_type[]" value="None On Site">
+                      </label>
+                          <label>
+                              N/A
+                          <input type="checkbox" name="sewage_type[]" value="N/A">
+                      </label>               
+                      
+                  </div>                
+              </div> 
+
+              <div class="question-body">
+                    <label>Comments:</label>
+                    <textarea name="sewage_type_comments" rows="2" required placeholder="Enter here types of sewage or waste water system and general description of them and locations."></textarea>
+
+                    <label>Sewage Type Images (up to 4):</label>
+                    <input type="file" name="sewage_type_images[]" accept=".jpg,.jpeg,.png" multiple>
+                    <small class="fileError"></small>
+            </div>
+            
+        </div>
+          
+
+          <!-- 14. Interior heating/cooling systems -->
+          <div class="checkbox-block">
+              <div class="question-header">
+                  <label class="question-number"><strong>14. Interior Heating/Cooling Systems *</strong></label>
+              </div>
+
+              <div class="checkbox-inline">
+                  <span style="margin-top: 20px;" class="checkbox-text">Did you observe any interior heating and cooling systems?</span>
+
+                  <div style="margin-top: 0px;margin-right: -80px;" class="checkbox-row" id="heating_observed_Group">
+                      <label>
+                        NO
+                          <input type="checkbox" name="heating_observed[]" value="No">
+                      </label>
+                          <label>
+                              YES
+                          <input type="checkbox" name="heating_observed[]" value="Yes">
+                      </label>
+                      <label>
+                          N/A
+                          <input type="checkbox" name="heating_observed[]" value="N/A">
+                      </label>
+                                    
+                      
+                  </div>                
+              </div> 
+
+              <div class="question-body">
+                    <label>Comments:</label>
+                    <textarea name="heating_observed_comments" rows="2" required placeholder="Enter here types of heating or cooling systems observed and general description of them and locations."></textarea>
+
+                    <label>Heating/Cooling System Images (up to 4):</label>
+                    <input type="file" name="heating_observed_images[]" accept=".jpg,.jpeg,.png" multiple>
+                    <small class="fileError"></small>
+            </div>
+            
+        </div>
+
+        <!-- 15. Heating System Fuel Type -->
+          <div class="checkbox-block">
+              <div class="question-header">
+                  <label class="question-number"><strong>15. Heating System Fuel Type *</strong></label>
+              </div>
+              <div class="checkbox-inline">
+                    <span style="margin-top: 20px;" class="checkbox-text">
+                        What energy or fuel is used to heat the building?
+                    </span>
+
+                    <div
+                        style="margin-top: 0px; margin-right: -80px;"
+                        class="checkbox-row"
+                        id="heating_fuel_Group"
+                    >
+                        <label>
+                        Electric
+                        <input type="checkbox" name="heating_fuel[]" value="Electric">
+                        </label>
+                        <label>
+                        Natural Gas
+                        <input type="checkbox" name="heating_fuel[]" value="Natural Gas">
+                        </label>
+                        <label>
+                        Propane
+                        <input type="checkbox" name="heating_fuel[]" value="Propane">
+                        </label>
+                        <label>
+                        Kerosene
+                        <input type="checkbox" name="heating_fuel[]" value="Kerosene">
+                        </label>
+                        <label>
+                        Heating Oil
+                        <input type="checkbox" name="heating_fuel[]" value="Heating Oil">
+                        </label>
+                        <label>
+                        N/A
+                        <input type="checkbox" name="heating_fuel[]" value="N/A">
+                        </label>
+
+                        <label>
+                        Other (please specify)
+                        <input
+                            type="checkbox"
+                            id="heating_fuel_otherCheckbox"
+                            name="heating_fuel[]"
+                            value="Other"
+                        >
+                        </label>
+
+                        <!-- Hidden by default -->
+                        <textarea
+                        id="heating_fuel_otherComment"
+                        class="heating_fuel_other-comment"
+                        name="heating_fuel_other_comment"
+                        rows="2"
+                        placeholder="Please describe..."
+                        style="display: none;"
+                        ></textarea>
+                    </div>
+              </div>
+
+              <div class="question-body">
+                    <label>Comments:</label>
+                    <textarea
+                        name="heating_fuel_comments"
+                        rows="2"
+                        required
+                        placeholder="Enter here types of heating fuel observed and general description of them and locations."
+                    ></textarea>
+
+                    <label>Heating Fuel Images (up to 4):</label>
+                    <input
+                        type="file"
+                        name="heating_fuel_images[]"
+                        accept=".jpg,.jpeg,.png"
+                        multiple
+                    >
+                    <small class="fileError"></small>
+              </div>
+
+                    <script>
+                    // ✅ Wrap in DOMContentLoaded to ensure HTML is ready
+                    document.addEventListener("DOMContentLoaded", () => {
+                    const heatingFuelGroup = document.getElementById("heating_fuel_Group");
+                    const checkboxes = heatingFuelGroup.querySelectorAll('input[type="checkbox"]');
+                    const otherCheckbox = document.getElementById("heating_fuel_otherCheckbox");
+                    const otherComment = document.getElementById("heating_fuel_otherComment");
+
+                    // Require at least one checkbox
+                    function validateCheckboxGroup() {
+                        const oneChecked = Array.from(checkboxes).some(ch => ch.checked);
+                        checkboxes[0].required = !oneChecked;
+                    }
+                    checkboxes.forEach(ch => ch.addEventListener("change", validateCheckboxGroup));
+
+                    // Show/hide comment box for "Other"
+                    otherCheckbox.addEventListener("change", () => {
+                        if (otherCheckbox.checked) {
+                        otherComment.style.display = "block";
+                        otherComment.required = true;
+                        } else {
+                        otherComment.style.display = "none";
+                        otherComment.value = "";
+                        otherComment.required = false;
+                        }
+                    });
+                    });
+                    </script>
+        </div>            
+
+
+        <!-- 16. Floor Drains & Sumps  -->
+          <div class="checkbox-block">
+              <div class="question-header">
+                  <label class="question-number"><strong>16. Floor Drains & Sumps *</strong></label>
+              </div>
+              <div class="checkbox-inline">
+                  <span style="margin-top: 20px;" class="checkbox-text">Did you observe any interior floor drains or sumps?	</span>
+
+                  <div style="margin-top: 0px;margin-right: -80px;" class="checkbox-row" id="drains_observed_Group">
+                      <label>
+                        NO
+                          <input type="checkbox" name="drains_observed[]" value="No">
+                      </label>
+                          <label>
+                              YES
+                          <input type="checkbox" name="drains_observed[]" value="Yes">
+                      </label>
+                      <label>
+                          N/A
+                          <input type="checkbox" name="drains_observed[]" value="N/A">
+                      </label>
+                      
+                  </div>                
+              </div>
+              <div class="question-body">
+                    <label>Comments:</label>
+                    <textarea name="drains_observed_comments" rows="2" required placeholder="Enter here types of drains observed and general description of them and locations."></textarea>
+
+                    <label>Drains Observed Images (up to 4):</label>
+                    <input type="file" name="drains_observed_images[]" accept=".jpg,.jpeg,.png" multiple>
+                    <small class="fileError"></small>
+            </div>
+
+        </div>
+
+
+        
+          <!-- 17 & 18 -->
+          <div class="fieldset">
+            <label>17. Were there any interior or exterior areas not inspected or not permitted to inspect?</label>
+            <textarea name="inaccessible_areas" rows="2"></textarea>
+
+            <label>18. Additional details about the property (optional)</label>
+            <textarea name="additional_details" rows="3"></textarea>
+
+            <label>Optional images (up to 4)</label>
+            <input type="file" name="additional_images[]" accept=".jpg,.jpeg,.png" multiple>
+            <small class="fileError"></small>
+          </div>
+        
+  </div>
+
+    <!-- Step 4 -->
+    <div class="step" id="step4">
+      <div class="step-title"><h3>Step 4: Neighboring Properties</h3></div>
+      <div class="fieldset">
+          <label>19. North neighboring property: Address & type of property or business. *</label>
+            <textarea name="north_neighboring_property" rows="2" required></textarea>
+            <label>North neighboring property images (up to 4)</label>
+            <input type="file" name="north_neighboring_property_images[]" accept=".jpg,.jpeg,.png" multiple>
+            <small class="fileError"></small>
+      </div>
+
+      <div class="fieldset">
+          <label>20. South neighboring property: Address & type of property or business. *</label>
+            <textarea name="south_neighboring_property" rows="2" required></textarea>
+            <label>South neighboring property images (up to 4)</label>
+            <input type="file" name="south_neighboring_property_images[]" accept=".jpg,.jpeg,.png" multiple>
+            <small class="fileError"></small>
+      </div>
+
+      <div class="fieldset">
+          <label>21. East neighboring property: Address & type of property or business. *</label>
+            <textarea name="east_neighboring_property" rows="2" required></textarea>
+            <label>East neighboring property images (up to 4)</label>
+            <input type="file" name="east_neighboring_property_images[]" accept=".jpg,.jpeg,.png" multiple>
+            <small class="fileError"></small>
+      </div>
+
+      <div class="fieldset">
+          <label>22. West neighboring property: Address & type of property or business. *</label>
+            <textarea name="west_neighboring_property" rows="2" required></textarea>
+            <label>West neighboring property images (up to 4)</label>
+            <input type="file" name="west_neighboring_property_images[]" accept=".jpg,.jpeg,.png" multiple>
+            <small class="fileError"></small>
+      </div>
+      
+    </div>
+
+    <!-- Step 5 -->
+    <div class="step" id="step5">
+      <div class="step-title"><h3>Step 5: Additional Images</h3></div>
+      <label>Additional Images Notes :</label>
+      <input type="file" name="additional_images[]" accept=".jpg,.jpeg,.png" multiple>
+            <small class="fileError"></small>
+      <textarea name="notes" rows="4"></textarea>
+    </div>
+
+    <!-- Navigation -->
+    <div class="buttons">
+      <button type="button" id="prevBtn" onclick="changeStep(-1)" style="visibility:hidden">Previous</button>
+
+      <div style="display:flex; gap:8px;">
+        <button type="button" id="nextBtn" onclick="changeStep(1)">Next</button>
+        <button type="submit" id="submitBtn" style="display:none;">Submit</button>
+      </div>
+    </div>
+  </form>
+
+  <!-- Spinner Overlay -->
+  <div class="spinner-overlay" id="spinnerOverlay">
+    <div class="spinner"></div>
+  </div>
+ <script>
+    // Basic progress (single step shown as 100%)
+    const totalSteps = 5;
+    let currentStep = 1;
+    function updateProgress() {
+      const pct = (currentStep / totalSteps) * 100;
+      document.getElementById('progressBar').style.width = pct + '%';
+    }
+    updateProgress();
+
+    // Image validation
+    const imagesInput = document.getElementById('property_images');
+    const imagesError = document.getElementById('imagesError');
+    const MAX_FILES = 4;
+    const MAX_MB = 2;
+    const ALLOWED_TYPES = ['image/jpeg','image/png'];
+
+    function validateImagesUI() {
+      imagesError.style.display = 'none';
+      const files = imagesInput.files;
+      if (!files || files.length === 0) {
+        imagesError.textContent = 'Please upload at least one image.';
+        imagesError.style.display = 'block';
+        return false;
+      }
+      if (files.length > MAX_FILES) {
+        imagesError.textContent = `Maximum ${MAX_FILES} images allowed.`;
+        imagesError.style.display = 'block';
+        return false;
+      }
+      for (let f of files) {
+        if (!ALLOWED_TYPES.includes(f.type)) {
+          imagesError.textContent = 'Only JPG and PNG images are allowed.';
+          imagesError.style.display = 'block';
+          return false;
+        }
+        const sizeMB = f.size / 1024 / 1024;
+        if (sizeMB > MAX_MB) {
+          imagesError.textContent = `${f.name} exceeds ${MAX_MB} MB limit.`;
+          imagesError.style.display = 'block';
+          return false;
+        }
+      }
+      return true;
+    }
+
+    imagesInput.addEventListener('change', () => {
+      validateImagesUI();
+    });
+
+    // Spinner helpers
+    const spinnerOverlay = document.getElementById('spinnerOverlay');
+    function showSpinner(on) { spinnerOverlay.style.display = on ? 'flex' : 'none'; }
+
+    // AJAX submit
+    const form = document.getElementById('multiStepForm');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+
+      // client-side validation of required fields:
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      if (!validateImagesUI()) return;
+
+      showSpinner(true);
+      const fd = new FormData(form);
+
+      fetch('submit.php', {
+        method: 'POST',
+        body: fd
+      })
+      .then(async res => {
+        let json;
+        try { json = await res.json(); }
+        catch (err) { throw new Error('Invalid JSON from server'); }
+        showSpinner(false);
+        if (json.status === 'success') {
+          alert(json.message || 'Submitted successfully — PDF generated and emailed.');
+          form.reset();
+          updateProgress();
+        } else {
+          alert(json.message || 'Submission failed. See console for details.');
+          console.error(json);
+        }
+      })
+      .catch(err => {
+        showSpinner(false);
+        console.error(err);
+        alert('An error occurred while submitting the form. Check console.');
+      });
+    });
+  </script>
+</body>
+</html>
